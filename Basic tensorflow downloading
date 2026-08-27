@@ -1,0 +1,477 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "8a3ddf6a-b53d-4c95-9d3a-d6544abb0299",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Defaulting to user installation because normal site-packages is not writeable\n",
+      "Requirement already satisfied: tensorflow in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (2.21.0)\n",
+      "Requirement already satisfied: absl-py>=1.0.0 in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from tensorflow) (2.5.0)\n",
+      "Requirement already satisfied: astunparse>=1.6.0 in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from tensorflow) (1.6.3)\n",
+      "Requirement already satisfied: flatbuffers>=25.9.23 in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from tensorflow) (25.12.19)\n",
+      "Requirement already satisfied: gast!=0.5.0,!=0.5.1,!=0.5.2,>=0.2.1 in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from tensorflow) (0.7.0)\n",
+      "Requirement already satisfied: google_pasta>=0.1.1 in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from tensorflow) (0.2.0)\n",
+      "Requirement already satisfied: libclang>=13.0.0 in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from tensorflow) (18.1.1)\n",
+      "Requirement already satisfied: opt_einsum>=2.3.2 in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from tensorflow) (3.4.0)\n",
+      "Requirement already satisfied: packaging in c:\\programdata\\anaconda3\\lib\\site-packages (from tensorflow) (25.0)\n",
+      "Requirement already satisfied: protobuf<8.0.0,>=6.31.1 in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from tensorflow) (7.35.1)\n",
+      "Requirement already satisfied: requests<3,>=2.21.0 in c:\\programdata\\anaconda3\\lib\\site-packages (from tensorflow) (2.32.5)\n",
+      "Requirement already satisfied: setuptools in c:\\programdata\\anaconda3\\lib\\site-packages (from tensorflow) (80.9.0)\n",
+      "Requirement already satisfied: six>=1.12.0 in c:\\programdata\\anaconda3\\lib\\site-packages (from tensorflow) (1.17.0)\n",
+      "Requirement already satisfied: termcolor>=1.1.0 in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from tensorflow) (3.3.0)\n",
+      "Requirement already satisfied: typing_extensions>=3.6.6 in c:\\programdata\\anaconda3\\lib\\site-packages (from tensorflow) (4.15.0)\n",
+      "Requirement already satisfied: wrapt>=1.11.0 in c:\\programdata\\anaconda3\\lib\\site-packages (from tensorflow) (1.17.0)\n",
+      "Requirement already satisfied: grpcio<2.0,>=1.24.3 in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from tensorflow) (1.83.0)\n",
+      "Requirement already satisfied: keras>=3.12.0 in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from tensorflow) (3.15.1)\n",
+      "Requirement already satisfied: numpy>=1.26.0 in c:\\programdata\\anaconda3\\lib\\site-packages (from tensorflow) (2.3.5)\n",
+      "Requirement already satisfied: h5py<3.15.0,>=3.11.0 in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from tensorflow) (3.14.0)\n",
+      "Requirement already satisfied: ml_dtypes<1.0.0,>=0.5.1 in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from tensorflow) (0.5.4)\n",
+      "Requirement already satisfied: charset_normalizer<4,>=2 in c:\\programdata\\anaconda3\\lib\\site-packages (from requests<3,>=2.21.0->tensorflow) (3.4.4)\n",
+      "Requirement already satisfied: idna<4,>=2.5 in c:\\programdata\\anaconda3\\lib\\site-packages (from requests<3,>=2.21.0->tensorflow) (3.11)\n",
+      "Requirement already satisfied: urllib3<3,>=1.21.1 in c:\\programdata\\anaconda3\\lib\\site-packages (from requests<3,>=2.21.0->tensorflow) (2.5.0)\n",
+      "Requirement already satisfied: certifi>=2017.4.17 in c:\\programdata\\anaconda3\\lib\\site-packages (from requests<3,>=2.21.0->tensorflow) (2026.6.17)\n",
+      "Requirement already satisfied: wheel<1.0,>=0.23.0 in c:\\programdata\\anaconda3\\lib\\site-packages (from astunparse>=1.6.0->tensorflow) (0.45.1)\n",
+      "Requirement already satisfied: rich in c:\\programdata\\anaconda3\\lib\\site-packages (from keras>=3.12.0->tensorflow) (14.2.0)\n",
+      "Requirement already satisfied: namex in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from keras>=3.12.0->tensorflow) (0.1.0)\n",
+      "Requirement already satisfied: optree in c:\\users\\bandaru srinivas\\appdata\\roaming\\python\\python313\\site-packages (from keras>=3.12.0->tensorflow) (0.19.1)\n",
+      "Requirement already satisfied: markdown-it-py>=2.2.0 in c:\\programdata\\anaconda3\\lib\\site-packages (from rich->keras>=3.12.0->tensorflow) (2.2.0)\n",
+      "Requirement already satisfied: pygments<3.0.0,>=2.13.0 in c:\\programdata\\anaconda3\\lib\\site-packages (from rich->keras>=3.12.0->tensorflow) (2.19.2)\n",
+      "Requirement already satisfied: mdurl~=0.1 in c:\\programdata\\anaconda3\\lib\\site-packages (from markdown-it-py>=2.2.0->rich->keras>=3.12.0->tensorflow) (0.1.2)\n"
+     ]
+    }
+   ],
+   "source": [
+    "!pip install tensorflow"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "36fd74e7-3440-4641-b275-7cd478898ac5",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "TensorFlow imported successfully!\n"
+     ]
+    }
+   ],
+   "source": [
+    "import tensorflow as tf\n",
+    "\n",
+    "print(\"TensorFlow imported successfully!\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "3134b708-136b-4d7b-9912-0babaa2a370d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "TensorFlow Version: 2.21.0\n"
+     ]
+    }
+   ],
+   "source": [
+    "import tensorflow as tf\n",
+    "\n",
+    "print(\"TensorFlow Version:\", tf.__version__)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "384e9e0d-6261-4572-bf06-799fa9cc4bd9",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import tensorflow as tf\n",
+    "import numpy as np"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "fc9aaec8-1fa7-4f42-9cfb-fbb0e72f3c3e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Scalar Tensor:\n",
+      "tf.Tensor(10, shape=(), dtype=int32)\n"
+     ]
+    }
+   ],
+   "source": [
+    "scalar = tf.constant(10)\n",
+    "\n",
+    "print(\"Scalar Tensor:\")\n",
+    "print(scalar)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "f3d3125c-6360-4818-b5cc-f15202a3c9b6",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Vector Tensor:\n",
+      "tf.Tensor([1 2 3 4 5], shape=(5,), dtype=int32)\n"
+     ]
+    }
+   ],
+   "source": [
+    "vector = tf.constant([1, 2, 3, 4, 5])\n",
+    "\n",
+    "print(\"Vector Tensor:\")\n",
+    "print(vector)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "68224f68-e93c-454c-b33a-7d2172a9ce21",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Matrix Tensor:\n",
+      "tf.Tensor(\n",
+      "[[1 2 3]\n",
+      " [4 5 6]], shape=(2, 3), dtype=int32)\n"
+     ]
+    }
+   ],
+   "source": [
+    "matrix = tf.constant([\n",
+    "    [1, 2, 3],\n",
+    "    [4, 5, 6]\n",
+    "])\n",
+    "\n",
+    "print(\"Matrix Tensor:\")\n",
+    "print(matrix)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "473f7d59-0a69-4565-a90b-14a665a40dec",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "3D Tensor:\n",
+      "tf.Tensor(\n",
+      "[[[1 2]\n",
+      "  [3 4]]\n",
+      "\n",
+      " [[5 6]\n",
+      "  [7 8]]], shape=(2, 2, 2), dtype=int32)\n"
+     ]
+    }
+   ],
+   "source": [
+    "tensor_3d = tf.constant([\n",
+    "    [[1, 2], [3, 4]],\n",
+    "    [[5, 6], [7, 8]]\n",
+    "])\n",
+    "\n",
+    "print(\"3D Tensor:\")\n",
+    "print(tensor_3d)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "45ae7c70-2cf3-4481-80b5-35bf0ce86ba3",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Addition:\n",
+      "tf.Tensor([5 7 9], shape=(3,), dtype=int32)\n"
+     ]
+    }
+   ],
+   "source": [
+    "a = tf.constant([1, 2, 3])\n",
+    "b = tf.constant([4, 5, 6])\n",
+    "\n",
+    "addition = tf.add(a, b)\n",
+    "\n",
+    "print(\"Addition:\")\n",
+    "print(addition)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "e37d0d9e-2577-4faf-90da-b9d3c706024f",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Subtraction:\n",
+      "tf.Tensor([ 9 18 27], shape=(3,), dtype=int32)\n"
+     ]
+    }
+   ],
+   "source": [
+    "a = tf.constant([10, 20, 30])\n",
+    "b = tf.constant([1, 2, 3])\n",
+    "\n",
+    "subtraction = tf.subtract(a, b)\n",
+    "\n",
+    "print(\"Subtraction:\")\n",
+    "print(subtraction)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "c4d72590-2b46-4bd8-9200-e2b87f0ea1b8",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Element-wise Multiplication:\n",
+      "tf.Tensor([ 4 10 18], shape=(3,), dtype=int32)\n"
+     ]
+    }
+   ],
+   "source": [
+    "a = tf.constant([1, 2, 3])\n",
+    "b = tf.constant([4, 5, 6])\n",
+    "\n",
+    "multiplication = tf.multiply(a, b)\n",
+    "\n",
+    "print(\"Element-wise Multiplication:\")\n",
+    "print(multiplication)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "024049a2-f2e4-435d-ae44-7adf8f98aae6",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Matrix Multiplication:\n",
+      "tf.Tensor(\n",
+      "[[19 22]\n",
+      " [43 50]], shape=(2, 2), dtype=int32)\n"
+     ]
+    }
+   ],
+   "source": [
+    "a = tf.constant([\n",
+    "    [1, 2],\n",
+    "    [3, 4]\n",
+    "])\n",
+    "\n",
+    "b = tf.constant([\n",
+    "    [5, 6],\n",
+    "    [7, 8]\n",
+    "])\n",
+    "\n",
+    "matrix_multiplication = tf.matmul(a, b)\n",
+    "\n",
+    "print(\"Matrix Multiplication:\")\n",
+    "print(matrix_multiplication)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "a8f1a1b7-ba06-42ef-822e-c8b9805fcc07",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Original Tensor:\n",
+      "tf.Tensor([1 2 3 4 5 6], shape=(6,), dtype=int32)\n",
+      "Reshaped Tensor:\n",
+      "tf.Tensor(\n",
+      "[[1 2 3]\n",
+      " [4 5 6]], shape=(2, 3), dtype=int32)\n"
+     ]
+    }
+   ],
+   "source": [
+    "tensor = tf.constant([1, 2, 3, 4, 5, 6])\n",
+    "\n",
+    "reshaped_tensor = tf.reshape(tensor, (2, 3))\n",
+    "\n",
+    "print(\"Original Tensor:\")\n",
+    "print(tensor)\n",
+    "\n",
+    "print(\"Reshaped Tensor:\")\n",
+    "print(reshaped_tensor)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "2390296b-5bf9-49f9-ad2b-d4c61ecf0ade",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "NumPy Array:\n",
+      "[10 20 30 40 50]\n",
+      "TensorFlow Tensor:\n",
+      "tf.Tensor([10 20 30 40 50], shape=(5,), dtype=int64)\n"
+     ]
+    }
+   ],
+   "source": [
+    "import numpy as np\n",
+    "import tensorflow as tf\n",
+    "\n",
+    "numpy_array = np.array([10, 20, 30, 40, 50])\n",
+    "\n",
+    "tensor = tf.convert_to_tensor(numpy_array)\n",
+    "\n",
+    "print(\"NumPy Array:\")\n",
+    "print(numpy_array)\n",
+    "\n",
+    "print(\"TensorFlow Tensor:\")\n",
+    "print(tensor)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "a1c4dae5-d2d1-401e-b45e-08af18fd72fa",
+   "metadata": {},
+   "outputs": [
+    {
+     "ename": "SyntaxError",
+     "evalue": "invalid character '–' (U+2013) (661240968.py, line 1)",
+     "output_type": "error",
+     "traceback": [
+      "  \u001b[36mCell\u001b[39m\u001b[36m \u001b[39m\u001b[32mIn[15]\u001b[39m\u001b[32m, line 1\u001b[39m\n\u001b[31m    \u001b[39m\u001b[31mPart D – Framework Comparison\u001b[39m\n           ^\n\u001b[31mSyntaxError\u001b[39m\u001b[31m:\u001b[39m invalid character '–' (U+2013)\n"
+     ]
+    }
+   ],
+   "source": [
+    "Part D – Framework Comparison\n",
+    "14. Features of TensorFlow, PyTorch, and Keras\n",
+    "TensorFlow\n",
+    "\n",
+    "TensorFlow is an open-source deep learning framework developed by Google. It is used for machine learning, deep learning, neural networks, computer vision, NLP, and production deployment.\n",
+    "\n",
+    "Features:\n",
+    "\n",
+    "Developed by Google.\n",
+    "Supports tensors and computational graphs.\n",
+    "Suitable for large-scale machine learning.\n",
+    "Supports CPU, GPU and TPU.\n",
+    "Provides tools for model deployment.\n",
+    "Widely used in industry.\n",
+    "PyTorch\n",
+    "\n",
+    "PyTorch is an open-source deep learning framework developed by Meta's AI research organization. It is popular for research, experimentation, computer vision, NLP, and deep learning applications.\n",
+    "\n",
+    "Features:\n",
+    "\n",
+    "Developed by Meta.\n",
+    "Uses dynamic computation graphs.\n",
+    "Easy to debug and experiment with.\n",
+    "Strong Python integration.\n",
+    "Supports CPU and GPU.\n",
+    "Widely used in research.\n",
+    "Keras\n",
+    "\n",
+    "Keras is a high-level deep learning API designed to make neural network development easier. Modern Keras can work with TensorFlow and other supported backends.\n",
+    "\n",
+    "Features:\n",
+    "\n",
+    "Simple and beginner-friendly.\n",
+    "Easy model construction.\n",
+    "Provides high-level neural network layers.\n",
+    "Reduces the amount of code required.\n",
+    "Useful for rapid prototyping.\n",
+    "Commonly used for teaching and developing deep learning models."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d0d1a870-cba1-439c-afe4-012682d49ea2",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "15. Comparison Table\n",
+    "Feature\tTensorFlow\tPyTorch\tKeras\n",
+    "Developer/Organization\tGoogle\tMeta\tOriginally developed by François Chollet; now a multi-backend deep learning API\n",
+    "Type\tDeep learning framework\tDeep learning framework\tHigh-level deep learning API\n",
+    "Programming Language\tPython, C++ and others\tPython, C++\tPython\n",
+    "Ease of Learning\tModerate\tEasy to Moderate\tVery Easy\n",
+    "Computation Graph\tSupports graph-based execution\tDynamic/eager execution\tHigh-level API\n",
+    "GPU Support\tYes\tYes\tYes\n",
+    "TPU Support\tExcellent\tSupported\tDepends on backend\n",
+    "Debugging\tGood\tVery Good\tEasy\n",
+    "Research\tGood\tExcellent\tGood\n",
+    "Production Deployment\tExcellent\tExcellent\tGood\n",
+    "Best Use\tLarge-scale ML and deployment\tResearch and experimentation\tRapid development and prototyping"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.9"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
